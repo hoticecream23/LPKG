@@ -1,0 +1,52 @@
+dataset: NELL-One
+data_dir: data/NELL-One
+
+# Few-shot settings
+K: 5 # support set size (1 or 5)
+num_query: 10 # query pairs per episode during training
+num_neg: 16 # negatives per positive (type-constrained)
+
+# Subgraph extraction
+hop: 2 # k-hop enclosing subgraph
+max_nodes: 100 # cap per subgraph; truncate by degree if exceeded
+cache_dir: data/NELL-One/subgraph_cache
+
+# Encoder (CompGCN)
+encoder: compgcn # compgcn | rgcn
+entity_dim: 200
+relation_dim: 200
+num_layers: 2
+comp_op: sub # sub | mul | corr
+dropout: 0.2
+
+# Prototype aggregation
+proto_agg: attention # attention | mean | transformer
+transformer_heads: 4 # only used when proto_agg=transformer
+transformer_layers: 2
+
+# Contrastive regularization (optional contribution)
+use_contrastive: true
+contrastive_temp: 0.07
+contrastive_weight: 0.1
+
+# Training
+lr: 1e-3
+weight_decay: 1e-5
+meta_batch_size: 8
+max_steps: 100000
+eval_every: 1000
+patience: 10 # early stopping on val MRR
+grad_clip: 1.0
+
+# LR schedule
+scheduler: cosine
+warmup_steps: 1000
+
+# Logging
+use_wandb: true
+wandb_project: fs-kgc
+run_name: nell_k5_compgcn_attn
+
+# Reproducibility
+seed: 42
+num_seeds: 5 # final eval over 5 seeds

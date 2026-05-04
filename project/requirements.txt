@@ -1,0 +1,8 @@
+torch>=2.0.0
+torch-geometric>=2.4.0
+torch-scatter
+torch-sparse
+numpy>=1.24
+tqdm
+pyyaml
+wandb

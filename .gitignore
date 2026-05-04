@@ -1,0 +1,26 @@
+# Dataset files
+project/data/
+
+# Subgraph cache
+project/data/*/subgraph_cache/
+
+# Model checkpoints
+project/checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# wandb
+wandb/
+
+# OS
+.DS_Store
+Thumbs.db
